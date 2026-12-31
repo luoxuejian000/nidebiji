@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-31T02:55:14.139Z",
+  "target": {
+    "file": "你的笔迹.html",
+    "sha256": "c104dc0e94e0dade1c0b97234d90caba716cab77bc9085cd891451714c2dedc8",
+    "bytes": 53843
+  },
+  "corpus": {
+    "docs": 11,
+    "genres": [
+      "文学",
+      "公文",
+      "随笔",
+      "口语",
+      "新闻",
+      "俚语"
+    ],
+    "per_doc": [
+      {
+        "genre": "文学",
+        "name": "故乡_鲁迅",
+        "chars": 4896,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "公文",
+        "name": "政府工作报告2024",
+        "chars": 15812,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "随笔",
+        "name": "阮一峰周刊287",
+        "chars": 10387,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "口语",
+        "name": "阮一峰287留言",
+        "chars": 9412,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "文学",
+        "name": "春_朱自清",
+        "chars": 665,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "文学",
+        "name": "济南的冬天_老舍",
+        "chars": 1016,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "新闻",
+        "name": "江淮粮仓扩容记",
+        "chars": 3069,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "新闻",
+        "name": "守边奶奶尼玛",
+        "chars": 5204,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "公文",
+        "name": "政府工作报告2023",
+        "chars": 16977,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "随笔",
+        "name": "阮一峰周刊379",
+        "chars": 16378,
+        "fails": [],
+        "self_outs": 0
+      },
+      {
+        "genre": "俚语",
+        "name": "上党民间顺口溜",
+        "chars": 6819,
+        "fails": [],
+        "self_outs": 0
+      }
+    ]
+  },
+  "r7": {
+    "ok": true,
+    "same_pairs": 6,
+    "cross_pairs": 49,
+    "same_avg": 0.3333333333333333,
+    "cross_avg": 1.183673469387755
+  },
+  "r8": {
+    "ok": true,
+    "n": 0,
+    "names": [],
+    "msg": "（这批语料都在 300 字以上，门槛边界由 run_verify.js 的 I7 覆盖）"
+  },
+  "assert_failures": 0,
+  "mutations": [
+    {
+      "id": "M1",
+      "name": "词汇重复度越界",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R4 词汇重复度越界：1.1074679354571784",
+        "春_朱自清：R4 词汇重复度越界：1.3868778280542986",
+        "济南的冬天_老舍：R4 词汇重复度越界：1.2841836734693879"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "空白当成有内容",
+      "applied": true,
+      "caught": false,
+      "bad": []
+    },
+    {
+      "id": "M3",
+      "name": "漏出判定词",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R9 输出含判定词：不好",
+        "故乡_鲁迅：R9 输出含判定词：建议修改",
+        "政府工作报告2024：R9 输出含判定词：不好"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "NaN 泄进界面",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R10 指纹卡漏出 NaN",
+        "政府工作报告2024：R10 指纹卡漏出 NaN",
+        "阮一峰周刊287：R10 指纹卡漏出 NaN"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "逐句不转义",
+      "applied": true,
+      "caught": false,
+      "bad": []
+    },
+    {
+      "id": "M6",
+      "name": "断点不避让介词",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "阮一峰周刊287：R12 断点留在介词上：由于它是被俄国人越界盗挖",
+        "阮一峰周刊287：R12 断点留在介词上：除了遗址公园，还有主题乐",
+        "阮一峰周刊287：R12 断点留在介词上：根据文本指令，生成可视化"
+      ]
+    },
+    {
+      "id": "M7",
+      "name": "字数门槛失效",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "门槛：短输入没有被拒绝"
+      ]
+    },
+    {
+      "id": "M8",
+      "name": "感叹号密度算成负数",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R4 exPer1000 越界：-2.0424836601307192",
+        "故乡_鲁迅：R6 自比自出现 1 处出界：感叹号密度",
+        "政府工作报告2024：R4 exPer1000 越界：-0.6324310650139134"
+      ]
+    },
+    {
+      "id": "M9",
+      "name": "段长口径只剩空行",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R13 段数不像话：1 段 / 4896 字",
+        "政府工作报告2024：R13 段数不像话：2 段 / 15812 字",
+        "春_朱自清：R13 段数不像话：1 段 / 665 字"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "句长 p95 归零导致乱序",
+      "applied": true,
+      "caught": true,
+      "bad": [
+        "故乡_鲁迅：R3 句长分位乱序：3/17/0",
+        "故乡_鲁迅：R6 自比自出现 1 处出界：句长中位数",
+        "政府工作报告2024：R3 句长分位乱序：8/26/0"
+      ]
+    }
+  ],
+  "verdict": "PASS"
+}

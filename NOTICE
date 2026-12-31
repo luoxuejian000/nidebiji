@@ -1,0 +1,31 @@
+你的笔迹
+Copyright (C) 2026 林蹊
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+------------------------------------------------------------------------
+
+商标与名称
+
+"你的笔迹"这一名称及作者署名为本项目专用标识。AGPL-3.0 第 7 条之外的
+商标权未随本许可证授予。任何修改版本不得使用"你的笔迹"作为其名称，
+也不得暗示本项目的原作者为其背书，除非事先取得书面许可。
+
+------------------------------------------------------------------------
+
+关于本项目的边界（引自 README，具有同等重要性）
+
+本工具判定的是"这段文字像不像某个人写的"，不是"这段文字是否由 AI 生成"。
+项目中不存在任何"AI 检测"能力，作者亦未对该维度作过任何验证。
+将本程序用于认定"某文本由 AI 生成"，属于对本程序用途的误用。

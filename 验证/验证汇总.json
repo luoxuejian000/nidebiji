@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-31T03:12:31.183Z",
+  "target": {
+    "file": "你的笔迹.html",
+    "sha256": "c104dc0e94e0dade1c0b97234d90caba716cab77bc9085cd891451714c2dedc8",
+    "bytes": 53843
+  },
+  "mode": "full",
+  "seed": 20261231,
+  "cases": {
+    "total": 3716,
+    "pass": 3716,
+    "fail": 0,
+    "expectedReject": 3071
+  },
+  "assertions": {
+    "C1不崩": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C2数值有限": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C3分位有序": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C4比率合法": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C5计数守恒": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C6渲染非空": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C7无污染": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C8转义": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C9不判定": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C10说明书": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C11断点合法": {
+      "pass": 3716,
+      "fail": 0
+    },
+    "C12门槛": {
+      "pass": 3716,
+      "fail": 0
+    }
+  },
+  "invariants": [
+    {
+      "name": "I1重复不变",
+      "ok": true,
+      "detail": "句长 12.909 vs 12.909，句数 11 vs 33"
+    },
+    {
+      "name": "I2换行符不变",
+      "ok": true,
+      "detail": "句数 11 vs 11"
+    },
+    {
+      "name": "I3顺序不变",
+      "ok": true,
+      "detail": "句长 14.000 vs 14.000"
+    },
+    {
+      "name": "I4感叹号单调",
+      "ok": true,
+      "detail": "密度序列 0.0 → 3.3 → 16.7 → 66.7"
+    },
+    {
+      "name": "I5长句单调",
+      "ok": true,
+      "detail": "超限句数 1 → 2 → 5"
+    },
+    {
+      "name": "I6空输入归零",
+      "ok": true,
+      "detail": "空白与纯标点必须报 0 句 0 字，不得输出指标"
+    },
+    {
+      "name": "I7门槛边界",
+      "ok": true,
+      "detail": "样本 299/300 → false/true，待检 49/50 → false/true"
+    },
+    {
+      "name": "I8示例可用",
+      "ok": true,
+      "detail": "示例样本 419 字，示例待检 201 字"
+    },
+    {
+      "name": "I11介词避让",
+      "ok": true,
+      "detail": "三个探针句都没有把介词留在句首"
+    },
+    {
+      "name": "I10段落口径",
+      "ok": true,
+      "detail": "空行分段应得 3 段（实得 3），单换行应得 4 段（实得 4）"
+    },
+    {
+      "name": "I9结论同源",
+      "ok": true,
+      "detail": "表格 4 项出界，结论句 4 项"
+    }
+  ],
+  "totals": {
+    "assertions": 44603,
+    "failures": 0
+  },
+  "verdict": "PASS"
+}

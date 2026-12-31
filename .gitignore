@@ -1,0 +1,10 @@
+# 变异测试的中间产物，跑一次就重建，不入库
+验证/_mutants/
+验证/**/_mutants/
+__pycache__/
+*.pyc
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
