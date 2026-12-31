@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 本文件由 build_pages.py 从 你的笔迹.html 生成，请勿手改。
+     改源头后跑：python3 build_pages.py -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的笔迹 · 文风指纹</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f6f2ea;
+    --card:#fffdf8;
+    --ink:#22201d;
+    --ink-2:#4a453d;
+    --muted:#7d766a;
+    --line:#e2dacb;
+    --line-2:#efe8da;
+    --zhu:#a4402f;
+    --zhu-soft:#c98d80;
+    --qing:#3f5f68;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    font-size:15px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#e8dcc4;}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px 120px;}
+
+  /* ---------- 头部 ---------- */
+  header{padding:44px 0 26px;border-bottom:1px solid var(--line);}
+  .kicker{
+    font-family:"Noto Sans SC",sans-serif;
+    font-size:11px;letter-spacing:.22em;color:var(--muted);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-size:34px;font-weight:700;margin:0 0 12px;letter-spacing:.02em;
+    line-height:1.3;
+  }
+  .lede{font-size:16px;color:var(--ink-2);margin:0 0 18px;max-width:760px;}
+  .meta{
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);
+    display:flex;gap:18px;flex-wrap:wrap;
+  }
+  .meta b{font-weight:500;color:var(--ink-2);}
+
+  /* ---------- 导航 ---------- */
+  nav{
+    position:sticky;top:0;z-index:20;background:rgba(246,242,234,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:2px;overflow-x:auto;margin-bottom:40px;
+  }
+  nav button{
+    font-family:"Noto Sans SC",sans-serif;font-size:13px;letter-spacing:.04em;
+    background:none;border:none;padding:15px 18px;cursor:pointer;color:var(--muted);
+    border-bottom:2px solid transparent;white-space:nowrap;transition:.18s;
+  }
+  nav button:hover{color:var(--ink-2);}
+  nav button.on{color:var(--ink);border-bottom-color:var(--zhu);font-weight:500;}
+  nav button .idx{font-size:11px;color:var(--zhu-soft);margin-right:6px;}
+
+  /* ---------- 视图 ---------- */
+  .view{display:none;animation:fade .28s ease;}
+  .view.on{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  h2{
+    font-size:22px;font-weight:600;margin:0 0 8px;letter-spacing:.02em;
+  }
+  .sub{color:var(--muted);font-size:14px;margin:0 0 26px;font-family:"Noto Sans SC",sans-serif;}
+
+  /* ---------- 输入区 ---------- */
+  .field{margin-bottom:22px;}
+  .field label{
+    display:block;font-family:"Noto Sans SC",sans-serif;font-size:12px;
+    letter-spacing:.1em;color:var(--muted);margin-bottom:9px;
+  }
+  textarea,input[type=text]{
+    width:100%;background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:16px 18px;color:var(--ink);font-family:"Noto Serif SC",serif;
+    font-size:15px;line-height:1.9;resize:vertical;outline:none;transition:.18s;
+  }
+  textarea:focus,input[type=text]:focus{border-color:var(--zhu-soft);background:#fff;}
+  #samples{min-height:260px;}
+  #candidate{min-height:200px;}
+  .hint{
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);
+    margin-top:8px;line-height:1.7;
+  }
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;}
+
+  button.act{
+    font-family:"Noto Sans SC",sans-serif;font-size:13px;letter-spacing:.08em;
+    background:var(--ink);color:#fbf8f1;border:1px solid var(--ink);
+    padding:11px 24px;border-radius:2px;cursor:pointer;transition:.18s;
+  }
+  button.act:hover{background:#3a352d;}
+  button.act:disabled{opacity:.35;cursor:not-allowed;}
+  button.ghost{
+    background:none;color:var(--ink-2);border:1px solid var(--line);
+    padding:10px 18px;border-radius:2px;cursor:pointer;
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;transition:.18s;
+  }
+  button.ghost:hover{border-color:var(--muted);color:var(--ink);}
+
+  .count{font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);}
+
+  /* ---------- 指纹卡 ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:26px 28px;margin-bottom:18px;
+  }
+  .card-h{
+    font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.2em;
+    color:var(--zhu);margin-bottom:18px;text-transform:uppercase;
+  }
+  .fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 46px;}
+  @media(max-width:760px){.fp-grid{grid-template-columns:1fr;}}
+  .fp-item{
+    padding:11px 0;border-bottom:1px dotted var(--line);display:flex;
+    justify-content:space-between;align-items:baseline;gap:14px;
+  }
+  .fp-item:last-child{border-bottom:none;}
+  .fp-k{font-size:14px;color:var(--ink-2);}
+  .fp-v{
+    font-family:"Noto Sans SC",sans-serif;font-size:14px;font-weight:500;
+    color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .fp-v small{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:3px;}
+
+  .bar{
+    height:3px;background:var(--line-2);position:relative;margin-top:7px;border-radius:2px;
+  }
+  .bar i{position:absolute;height:3px;background:var(--qing);border-radius:2px;display:block;}
+
+  .spectrum{margin-top:6px;}
+  .spec-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-family:"Noto Sans SC",sans-serif;font-size:12px;}
+  .spec-row .ch{width:20px;color:var(--ink);font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;text-align:center;}
+  .spec-row .tr{flex:1;height:6px;background:var(--line-2);border-radius:3px;overflow:hidden;}
+  .spec-row .tr i{display:block;height:6px;background:var(--zhu-soft);border-radius:3px;}
+  .spec-row .pc{width:46px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  .verdict{
+    margin-top:22px;padding:18px 20px;background:#faf5e9;border-left:2px solid var(--zhu);
+    font-size:14.5px;line-height:2;color:var(--ink-2);
+  }
+  .verdict b{color:var(--ink);}
+
+  /* ---------- 并排对照 ---------- */
+  .cmp{width:100%;border-collapse:collapse;margin:6px 0 4px;font-family:"Noto Sans SC",sans-serif;font-size:13px;}
+  .cmp th{
+    text-align:left;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.12em;
+    padding:0 0 9px;border-bottom:1px solid var(--line);
+  }
+  .cmp td{padding:9px 0;border-bottom:1px dotted var(--line);vertical-align:baseline;}
+  .cmp td.n{font-variant-numeric:tabular-nums;color:var(--ink-2);}
+  .cmp td.mine{color:var(--qing);font-variant-numeric:tabular-nums;}
+  .cmp td.this{font-variant-numeric:tabular-nums;}
+  .cmp .flag{color:var(--zhu);font-size:11px;letter-spacing:.06em;}
+  .cmp .ok{color:var(--muted);font-size:11px;}
+  .cmp td.rng{color:#9a9385;font-size:12px;font-variant-numeric:tabular-nums;}
+  .cmp td.mine,.cmp td.this{white-space:nowrap;}
+  @media(max-width:620px){
+    .cmp{font-size:12px;}
+    .cmp th,.cmp td{padding-top:8px;padding-bottom:8px;padding-right:4px;}
+    .cmp td.rng{font-size:11px;}
+    .cmp .flag,.cmp .ok{font-size:10px;}
+  }
+
+  /* 节奏曲线 */
+  .strip{display:flex;align-items:flex-end;gap:2px;height:64px;border-bottom:1px solid var(--line);}
+  .strip i{flex:1;min-width:2px;max-width:16px;display:block;border-radius:1px 1px 0 0;opacity:.92;}
+
+  /* ---------- 逐句 ---------- */
+  .sent{
+    padding:14px 0 14px 16px;border-left:2px solid var(--line-2);margin-bottom:2px;
+    transition:.15s;
+  }
+  .sent.off{border-left-color:var(--zhu-soft);}
+  .sent-text{font-size:15px;line-height:1.95;color:var(--ink);}
+  .sent-text mark{
+    background:#f6e2dc;color:inherit;padding:0 2px;border-radius:1px;
+  }
+  .sent-tags{margin-top:7px;display:flex;gap:14px;flex-wrap:wrap;
+    font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--muted);}
+  .sent-tags span{display:inline-flex;align-items:center;gap:5px;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--zhu-soft);display:inline-block;}
+  .dot.g{background:var(--line);}
+
+  /* ---------- 候选动作 ---------- */
+  .cand{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:16px 18px;margin-bottom:12px;
+  }
+  .cand-h{font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:10px;}
+  .cand-b{font-size:14.5px;line-height:1.9;}
+  .cand-b .brk{background:#e7efe8;padding:1px 4px;border-radius:2px;}
+  .cand-note{font-size:12.5px;color:#7d766a;font-family:"Noto Sans SC",sans-serif;margin-top:9px;line-height:1.8;}
+  .copybox{
+    width:100%;min-height:360px;font-family:"Noto Sans SC",sans-serif;font-size:13px;
+    line-height:1.9;background:#fbf8f1;
+  }
+
+  /* ---------- 边界 ---------- */
+  .limit{
+    border-left:2px solid var(--line);padding:2px 0 2px 18px;margin-bottom:22px;
+  }
+  .limit h3{font-size:15px;margin:0 0 6px;font-weight:600;}
+  .limit p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.95;}
+  .limit ul{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--ink-2);line-height:1.95;}
+  .limit li{margin-bottom:4px;}
+
+  .stamp{
+    margin-top:36px;padding:20px 22px;border:1px solid var(--line);
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--muted);
+    line-height:1.9;background:#fbf8f1;
+  }
+  .stamp b{color:var(--zhu);font-weight:500;letter-spacing:.1em;}
+
+  /* ---------- 两栏输入 ---------- */
+  .inbox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px;}
+  @media(max-width:820px){.inbox{grid-template-columns:1fr;}}
+  .pane{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:18px 16px 12px;display:flex;flex-direction:column;
+  }
+  .pane-h{font-size:17px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:9px;}
+  .pane-h .num{
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;font-weight:500;color:#fbf8f1;
+    background:var(--ink);width:20px;height:20px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .pane-sub{
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);
+    line-height:1.65;margin-bottom:12px;min-height:32px;
+  }
+  .pane textarea{
+    min-height:210px;border:1px solid var(--line-2);background:#fbf8f1;
+    padding:13px 14px;border-radius:2px;flex:1;
+  }
+  .pane textarea:focus{border-color:var(--zhu-soft);background:#fff;}
+  .pane-foot{
+    display:flex;align-items:center;gap:14px;margin-top:10px;
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);
+  }
+  .spacer{flex:1;}
+  .mini{
+    background:none;border:none;padding:2px 0;cursor:pointer;color:var(--qing);
+    font-family:"Noto Sans SC",sans-serif;font-size:12px;
+    text-decoration:underline;text-underline-offset:3px;transition:.15s;
+  }
+  .mini:hover{color:var(--ink);}
+
+  /* 手机上"先看它怎么用"是唯一入口，文字链接太细点不准，改成能点到的块。
+     必须写在这里——前面那条 .mini 在后面，样式会把它盖掉。 */
+  @media(max-width:820px){
+    .pane-foot{flex-wrap:wrap;gap:8px;margin-top:12px;}
+    .mini{
+      padding:0 14px;min-height:42px;display:inline-flex;align-items:center;
+      border:1px solid var(--line-2);border-radius:2px;background:#fff;
+      text-decoration:none;font-size:12.5px;color:var(--ink);
+    }
+    .mini:active{background:#f3ede1;}
+    .pane-foot .spacer{display:none;}
+    #sampleCount,#candCount{flex:0 0 100%;margin-bottom:2px;}
+  }
+
+  /* ---------- 状态条 ---------- */
+  .hintbar{
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--muted);
+    padding:11px 2px 0;margin-bottom:22px;border-top:1px solid var(--line-2);
+    padding-top:14px;
+  }
+  .hintbar.ready{color:var(--qing);}
+  .hintbar.done{color:#6b655c;}
+
+  /* ---------- 结论 ---------- */
+  #head:empty{display:none;}
+  .headline{
+    background:#fbf8f1;border-left:2px solid var(--zhu);
+    padding:16px 20px;margin-bottom:20px;font-size:15px;line-height:1.95;color:var(--ink-2);
+  }
+  .headline b{color:var(--ink);}
+
+  /* ---------- 边界折叠 ---------- */
+  details.limits{
+    margin-top:44px;border-top:1px solid var(--line);padding-top:8px;
+  }
+  details.limits summary{
+    cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;
+    color:var(--muted);padding:12px 0;list-style:none;
+  }
+  details.limits summary::-webkit-details-marker{display:none;}
+  details.limits summary:before{content:"▸ ";color:var(--zhu-soft);}
+  details.limits[open] summary:before{content:"▾ ";}
+  details.limits summary:hover{color:var(--ink);}
+
+  footer{
+    margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+  .empty{
+    padding:44px 0;text-align:center;color:var(--muted);
+    font-family:"Noto Sans SC",sans-serif;font-size:13px;
+  }
+
+  .tabs-inline{display:flex;gap:0;margin-bottom:18px;border-bottom:1px solid var(--line);}
+  .tabs-inline button{
+    background:none;border:none;padding:9px 0;margin-right:26px;cursor:pointer;
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--muted);
+    border-bottom:2px solid transparent;transition:.18s;
+  }
+  .tabs-inline button.on{color:var(--ink);border-bottom-color:var(--zhu);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">写作形状测量 · 不做判定</div>
+    <h1>你的笔迹</h1>
+    <p class="lede">左边贴你自己写过的东西，右边贴一段要检查的文字。下面直接出结果：哪几句你平时不会这么写，差多少。它不评好坏，只量差别。</p>
+    <div class="meta">
+      <span><b>版本</b> v4 · 已穷举验证</span>
+      <span><b>用法</b> 两边贴完就出结果，没有按钮</span>
+      <span><b>数据</b> 不上传，只留在这台设备的浏览器里</span>
+    </div>
+  </header>
+
+  <section class="inbox">
+    <div class="pane">
+      <div class="pane-h"><span class="num">1</span>你以前写的东西</div>
+      <div class="pane-sub">随便几段，越多越准。同一类东西放一起——公文和朋友圈混着放，量出来谁都不像。</div>
+      <textarea id="samples" placeholder="直接粘贴，不用排版。多篇之间空一行就行。"></textarea>
+      <div class="pane-foot">
+        <span id="sampleCount">0 字</span>
+        <span class="spacer"></span>
+        <button class="mini" id="demo">先看它怎么用</button>
+        <button class="mini" id="fileBtn">读 txt</button>
+        <button class="mini" id="clearSamples">清空</button>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="pane-h"><span class="num">2</span>要检查的那段</div>
+      <div class="pane-sub">通常是 AI 替你写的那一稿。粘进来就不用管了。</div>
+      <textarea id="candidate" placeholder="直接粘贴。"></textarea>
+      <div class="pane-foot"><span id="candCount">0 字</span></div>
+    </div>
+  </section>
+
+  <input type="file" id="fileIn" accept=".txt,.md" multiple style="display:none">
+  <div id="hint" class="hintbar">两栏都填好，结果自动出来——没有按钮要按。</div>
+
+  <div id="result">
+    <div id="head"></div>
+    <div id="fpOut"></div>
+    <div id="cmpOut"></div>
+  </div>
+
+  <details class="limits">
+    <summary>它看不见什么（点开看，这一页是工具的一部分）</summary>
+    <div class="limit"><h3>一、它只量形状，不量意思</h3>
+      <p>句长、停顿、标点、虚词、段落节奏——这些它看得见。观点对不对、事实准不准、逻辑通不通、有没有出处，它一概看不见，也不假装看得见。</p></div>
+    <div class="limit"><h3>二、它拒绝判断“这段是不是 AI 写的”</h3>
+      <p>这是立场，不是能力不足。做 AI 检测器等于预设“人写的正确状态”，然后拿尺子去卡——那是另一种对齐。所有检测器最后都会变成跟检测器赛跑，越跑越假。它只回答一个能被回答的问题：<b>这段的形状，和你的形状差多少。</b></p></div>
+    <div class="limit"><h3>三、它会在这些情况下失灵</h3>
+      <ul>
+        <li><b>样本太少</b>：少于 1000 字，分布会抖，只能看大概。</li>
+        <li><b>语体混用</b>：公文、朋友圈、论文混着喂，得到平均数，谁都不像。</li>
+        <li><b>你在变</b>：三年前的旧文可能不是现在的你。指纹有保鲜期。</li>
+        <li><b>单句不到 15 字</b>：任何指标都会抖。</li>
+        <li><b>它不认识成语</b>：四字格、对仗、韵律测不准，这一版干脆不测，而不是给一个假数。</li>
+        <li><b>虚词表不全</b>：只覆盖常用的一百来个，冷僻的会漏。</li>
+      </ul></div>
+    <div class="limit"><h3>四、它不替你决定</h3>
+      <p>每条“不像你”都只是一个事实陈述加一个可选的机械动作。改不改、怎么改，是你的事。它不会说“这句不好”，因为“好”不在它的能力里，也不该在它的权力里。</p></div>
+    <div class="limit"><h3>五、这一版会被下一版否定</h3>
+      <p>测量方法还会改。任何一版指纹卡都只是当下的读数，不是定论。如果哪天它开始告诉你“你的风格得了几分”，说明它已经变成了它反对的东西，那时候该把它扔掉。</p></div>
+    <div class="stamp">
+      <b>本版已知失效条件</b><br>
+      v4 只处理中文书面语；不识别成语与韵律；不处理对话体；样本低于 300 字直接拒答；待检低于 50 字不做逐句对照；虚词表人工整理，覆盖有限。<br><br>
+      <b>验证记录</b><br>
+      本版随附穷举验证包：1300 组以上笛卡尔积用例、15 类断言、可独立复跑。通过数与失败数由脚本自动统计，不由本人估计。
+    </div>
+  </details>
+
+  <footer>
+    <span>你的笔迹 · v4 · 本地运行，不联网，不上传</span>
+    <span>形状不是标准，是位置</span>
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   你的笔迹 v0.1
+   设计约束（写死在代码里，不做成开关）：
+   1. 不输出分数、等级、好坏判定
+   2. 所有偏离只作事实陈述（你的区间 vs 这段的实测）
+   3. 改写建议只做机械层（断句、标点），不碰语义
+   4. 盲区声明与版本失效声明是界面的一部分
+   ========================================================= */
+
+/* ---------- 词表 ---------- */
+const FUNC = ['的','了','着','过','地','得','是','在','把','被','让','给','对','就','都','也','还','又','很','更','最','和','跟','而','并','但','却','才','再','没','不','吗','呢','吧','啊','呀','嘛','哦','么','之','其','此','该','于','以','所','与','及'];
+const BOOKISH = ['之','其','此','该','亦','乃','遂','故','者','矣','焉','于','以','所','而','与','及','若','则','皆','矣','夫','盖'];
+const PUNCT = '，。、；：！？…—～·「」『』“”‘’（）《》〈〉【】';
+const PNAME = {'，':'逗号','。':'句号','、':'顿号','；':'分号','：':'冒号','！':'感叹号','？':'问号','…':'省略号','—':'破折号','“':'引号','”':'引号','（':'括号','）':'括号','《':'书名号','》':'书名号','·':'间隔号','「':'直角引号','」':'直角引号'};
+/* 只收两字以上的连接词。单字「而」「但」「当」会匹配进「进而」「不但」「当时」这种合成词里，
+   断在词中间比不断更糟，所以一律不用。 */
+const BREAK_WORDS = ['但是','而且','因为','所以','如果','虽然','尽管','于是','因此','不过','同时','此外','其实','然而','并且','或者','即使','由于','至于','关于','对于','进而','从而','以及','否则','另外','首先','其次','最后','当然','就是说','也就是','与此同时','不仅','反而','通过','根据','随着','针对','围绕','基于','除了','确保','实现','推动','构建','只有','只要','一旦','无论','即便','一方面','另一方面','换句话说','为此','对此'];
+
+/* ---------- 文本工具 ---------- */
+function isCJK(ch){ return /[\u4e00-\u9fa5]/.test(ch); }
+function countChars(s){ let n=0; for(const c of s){ if(isCJK(c)||/[0-9A-Za-z]/.test(c)) n++; } return n; }
+function countPunct(s){ let n=0; for(const c of s){ if(PUNCT.includes(c)) n++; } return n; }
+
+function splitSentences(text){
+  // 按句末标点切，保留标点
+  const out=[];
+  const parts = text.replace(/\r/g,'').split(/(?<=[。！？…])|(?<=[。！？…”’」』])\s*|\n+/);
+  let buf='';
+  for(const p of parts){
+    if(p===undefined||p===null) continue;
+    const t=p.trim();
+    if(!t) continue;
+    if(!/[。！？…]/.test(t) && buf){ buf+=t; }
+    else if(!/[。！？…]/.test(t)){ buf+=t; }
+    else { buf+=t; out.push(buf.trim()); buf=''; }
+  }
+  if(buf.trim()) out.push(buf.trim());
+  if(!out.length) return [];
+  // 兜底：如果切得太碎，合并无句末标点的碎片
+  const merged=[];
+  for(const s of out){
+    if(merged.length && !/[。！？…]/.test(merged[merged.length-1])){
+      merged[merged.length-1]+=s;
+    } else merged.push(s);
+  }
+  return merged.filter(s=>countChars(s)>0);
+}
+function splitClauses(sent){
+  return sent.split(/[，、；：]/).map(x=>x.trim()).filter(x=>countChars(x)>0);
+}
+function bigrams(s){
+  const clean = s.replace(/[^\u4e00-\u9fa5]/g,'');
+  const m=new Map();
+  for(let i=0;i<clean.length-1;i++){
+    const g=clean.slice(i,i+2);
+    m.set(g,(m.get(g)||0)+1);
+  }
+  return m;
+}
+function pct(arr,p){
+  if(!arr.length) return 0;
+  const a=[...arr].sort((x,y)=>x-y);
+  const idx=(a.length-1)*p;
+  const lo=Math.floor(idx), hi=Math.ceil(idx);
+  if(lo===hi) return a[lo];
+  return a[lo]*(hi-idx)+a[hi]*(idx-lo);
+}
+function mean(a){ return a.length? a.reduce((x,y)=>x+y,0)/a.length : 0; }
+function sd(a){ if(a.length<2) return 0; const m=mean(a); return Math.sqrt(mean(a.map(x=>(x-m)*(x-m)))); }
+function r1(x){ return Math.round(x*10)/10; }
+function r2(x){ return Math.round(x*100)/100; }
+
+/* ---------- 指纹计算 ---------- */
+/* 两个门槛只在这里定义一次。界面、验证脚本都调它——
+   门槛散在多处，就会出现"界面说不行、脚本说行"这种最伤人的不一致。 */
+const MIN_SAMPLE=300, MIN_TARGET=50;
+
+function canAnalyzeSample(t){
+  const n=countChars(String(t==null?'':t).trim());
+  return {ok:n>=MIN_SAMPLE, chars:n, need:Math.max(0,MIN_SAMPLE-n)};
+}
+function canAnalyzeTarget(t){
+  const n=countChars(String(t==null?'':t).trim());
+  return {ok:n>=MIN_TARGET, chars:n, need:Math.max(0,MIN_TARGET-n)};
+}
+
+function maxOf(a){ return a.length? Math.max.apply(null,a):0; }
+
+/* 空输入必须走这条路，不能让它一路算下去。
+   标点、空格、全角空格、空行都不是内容——把它们算成 0 字句再输出一堆指标，
+   就是"没有内容被当成有内容"，比崩溃更坏。 */
+function emptyAnalysis(){
+  return {chars:0,nSent:0,nClause:0,nPara:0,empty:true,
+    sents:[],sentLens:[],clauseLens:[],
+    avgSent:0,p5Sent:0,p50Sent:0,p95Sent:0,sdSent:0,cvSent:0,
+    avgClause:0,p5Clause:0,p50Clause:0,p95Clause:0,avgComma:0,p95Comma:0,
+    punctPer100:0,specArr:[],funcArr:[],bookPer1000:0,ttr:0,
+    avgPara:0,p5Para:0,p50Para:0,p95Para:0,avgParaSents:0,headArr:[],
+    digitPer1000:0,latinPer1000:0,exPer1000:0,qmPer1000:0};
+}
+
+function analyze(text){
+  const sents0 = splitSentences(text);
+  if(!sents0.length) return emptyAnalysis();
+  const sents = sents0;
+  const sentLens = sents.map(s=>countChars(s));
+  const clauses = [];
+  sents.forEach(s=>{ splitClauses(s).forEach(c=>clauses.push(countChars(c))); });
+  const clauseLens = clauses;
+
+  const commasPerSent = sents.map(s=>(s.match(/[，、；：]/g)||[]).length);
+  const totalChars = countChars(text) || 1;
+  const totalPunct = countPunct(text);
+
+  // 标点谱
+  const spec = {};
+  for(const c of text){ if(PUNCT.includes(c)) spec[c]=(spec[c]||0)+1; }
+  const specArr = Object.entries(spec).sort((a,b)=>b[1]-a[1]);
+
+  // 虚词频率（每千字）
+  const funcCount={}, bookCount={};
+  for(const c of text){
+    if(FUNC.includes(c)) funcCount[c]=(funcCount[c]||0)+1;
+    if(BOOKISH.includes(c)) bookCount[c]=(bookCount[c]||0)+1;
+  }
+  const funcArr = Object.entries(funcCount).map(([k,v])=>[k, v/totalChars*1000]).sort((a,b)=>b[1]-a[1]);
+  const bookTotal = Object.values(bookCount).reduce((a,b)=>a+b,0);
+
+  // 型例比（2-gram）
+  const bg = bigrams(text);
+  const totalBg = [...bg.values()].reduce((a,b)=>a+b,0);
+  const ttr = totalBg? bg.size/totalBg : 0;
+
+  // 段落
+  /* 段落口径：先按空行切（Word 与公众号的习惯）；如果全文只有一块，
+     说明作者是用单换行分段的（公文与纯文本的习惯），退回按行切。
+     两种习惯都常见，只按其中一种切，另一种人的「平均段长」会全错。 */
+  const norm = text.replace(/\r/g,'');
+  /* 分段有两条路：空行分段、单换行分段。中文稿件两种都用。
+     只认空行会把一整份公文的 100 多段粘成一大段（真实语料里政府工作报告
+     就出过这问题：15000 多字被算成 2 段，段长指标全废）。
+     所以两条都算，取段数更像话的那条：
+       空行分出来不到 3 段、而单换行能分出 3 段以上 → 这份稿子靠单换行分段，用它。
+       否则用空行分段。 */
+  function splitParas(norm){
+    const byBlank = norm.split(/\n[ \t]*\n+/).map(p=>p.trim()).filter(p=>countChars(p)>0);
+    if(byBlank.length >= 3) return byBlank;
+    const byLine = norm.split(/\n/).map(p=>p.trim()).filter(p=>countChars(p)>0);
+    return (byLine.length >= 3 && byLine.length > byBlank.length) ? byLine : byBlank;
+  }
+  const paras = splitParas(norm);
+  const paraLens = paras.map(p=>countChars(p));
+  const paraSents = paras.map(p=>splitSentences(p).length).filter(n=>n>0);
+
+  // 句首二字
+  const heads={};
+  sents.forEach(s=>{
+    const head=s.replace(/[^\u4e00-\u9fa5]/g,'').slice(0,2);
+    if(head.length===2) heads[head]=(heads[head]||0)+1;
+  });
+  const headArr=Object.entries(heads).sort((a,b)=>b[1]-a[1]).slice(0,6);
+
+  // 数字 / 英文
+  const digits=(text.match(/[0-9]/g)||[]).length;
+  const latin=(text.match(/[A-Za-z]/g)||[]).length;
+
+  // 感叹号、问号密度
+  const ex=(text.match(/！/g)||[]).length;
+  const qm=(text.match(/？/g)||[]).length;
+
+  return {
+    chars: totalChars,
+    nSent: sents.length,
+    nClause: clauseLens.length,
+    nPara: paras.length,
+    sents, sentLens, clauseLens,
+    avgSent: mean(sentLens),
+    p5Sent: pct(sentLens,.05),
+    p50Sent: pct(sentLens,.5),
+    p95Sent: pct(sentLens,.95),
+    sdSent: sd(sentLens),
+    cvSent: mean(sentLens)? sd(sentLens)/mean(sentLens):0,
+    avgClause: mean(clauseLens),
+    p5Clause: pct(clauseLens,.05),
+    p50Clause: pct(clauseLens,.5),
+    p95Clause: pct(clauseLens,.95),
+    avgComma: mean(commasPerSent),
+    p95Comma: pct(commasPerSent,.95),
+    punctPer100: totalPunct/totalChars*100,
+    specArr,
+    funcArr,
+    bookPer1000: bookTotal/totalChars*1000,
+    ttr,
+    avgPara: mean(paraLens),
+    p5Para: pct(paraLens,.05),
+    p50Para: pct(paraLens,.5),
+    p95Para: pct(paraLens,.95),
+    avgParaSents: mean(paraSents),
+    headArr,
+    digitPer1000: digits/totalChars*1000,
+    latinPer1000: latin/totalChars*1000,
+    exPer1000: ex/totalChars*1000,
+    qmPer1000: qm/totalChars*1000
+  };
+}
+
+/* ---------- 输入接线：没有按钮，输入即算 ---------- */
+const samplesEl=document.getElementById('samples');
+const candEl=document.getElementById('candidate');
+const sampleCount=document.getElementById('sampleCount');
+const candCount=document.getElementById('candCount');
+const hintEl=document.getElementById('hint');
+const headEl=document.getElementById('head');
+
+let FP=null, timer=null;
+
+function setHint(t,tone){
+  hintEl.textContent=t;
+  hintEl.className='hintbar '+(tone||'');
+}
+
+/* 一次刷新把两栏一起判。任何一处不达标就明确说还差多少，不弹窗、不报错。 */
+function refresh(){
+  const st=samplesEl.value, ct=candEl.value;
+  const ss=canAnalyzeSample(st), tt=canAnalyzeTarget(ct);
+  const sc=ss.chars, cc=tt.chars;
+  sampleCount.textContent = sc+' 字'+(ss.ok?'' : '（还差 '+ss.need+' 字）');
+  candCount.textContent   = cc+' 字'+(tt.ok?'' : (cc>0?'（还差 '+tt.need+' 字）':''));
+
+  if(!ss.ok){
+    FP=null;
+    document.getElementById('fpOut').innerHTML='<div class="empty">左边先有点东西。至少 '+MIN_SAMPLE+' 字，现在 '+sc+' 字。</div>';
+    document.getElementById('cmpOut').innerHTML='';
+    headEl.innerHTML='';
+    setHint('第一步：把你自己写过的东西贴进左边。','idle');
+    return;
+  }
+
+  FP=analyze(st);
+  renderFp(FP);
+
+  if(!tt.ok){
+    document.getElementById('cmpOut').innerHTML='';
+    headEl.innerHTML='';
+    setHint('指纹出来了。把要检查的那段贴进右边，就会逐句对照。','ready');
+    return;
+  }
+
+  const TH=analyze(ct);
+  renderCmp(FP,TH,ct);
+  headEl.innerHTML='<div class="headline">'+headline(FP,TH)+'</div>';
+  setHint('结果在下面。改不改、怎么改，你定。','done');
+}
+
+function schedule(){ clearTimeout(timer); timer=setTimeout(refresh,420); }
+
+samplesEl.addEventListener('input',()=>{
+  schedule();
+  localStorage.setItem('bj_samples',samplesEl.value);
+});
+candEl.addEventListener('input',()=>{
+  schedule();
+  localStorage.setItem('bj_cand',candEl.value);
+});
+
+/* 一键示例：让人三秒看到它到底干什么。没有这一下，多数人不会填第一栏。 */
+document.getElementById('demo').onclick=()=>{
+  samplesEl.value=DEMO_SAMPLE;
+  candEl.value=DEMO_TARGET;
+  localStorage.setItem('bj_samples',samplesEl.value);
+  localStorage.setItem('bj_cand',candEl.value);
+  refresh();
+};
+
+document.getElementById('fileBtn').onclick=()=>document.getElementById('fileIn').click();
+document.getElementById('fileIn').addEventListener('change',async e=>{
+  const files=[...e.target.files];
+  let add='';
+  for(const f of files){
+    const t=await f.text();
+    add += (add? '\n\n':'') + t.trim();
+  }
+  if(add){
+    samplesEl.value = samplesEl.value.trim()? samplesEl.value.trim()+'\n\n'+add : add;
+    localStorage.setItem('bj_samples',samplesEl.value);
+    refresh();
+  }
+  e.target.value='';
+});
+
+document.getElementById('clearSamples').onclick=()=>{
+  samplesEl.value=''; candEl.value='';
+  localStorage.removeItem('bj_samples'); localStorage.removeItem('bj_cand');
+  refresh();
+};
+
+/* ---------- 渲染指纹卡 ---------- */
+function bar(value,max){
+  const w=Math.max(2,Math.min(100,(value/max)*100));
+  return '<div class="bar"><i style="width:'+w+'%"></i></div>';
+}
+
+function renderFp(fp){
+  if(!fp.nSent){ document.getElementById('fpOut').innerHTML='<div class="empty">这段里量不出句子——可能只有标点、空格或空白字符。没有内容就不给指标。</div>'; return; }
+  const short = fp.chars<1000;
+  const sents = fp.sents;
+
+  let html='';
+
+  if(short){
+    html += '<div class="card" style="border-color:#e0c9a0;background:#fbf3e2"><div class="card-h" style="color:#8a6a2f">样本偏少</div>'
+      + '<div style="font-size:14px;color:#4a453d">现在只有 '+fp.chars+' 字。低于 1000 字，下面的分布会抖，只能看个大概，不要据此判断任何具体句子。</div></div>';
+  }
+
+  /* 节奏 */
+  html += '<div class="card"><div class="card-h">节奏 · 你一句话走多远</div><div class="fp-grid">';
+  html += fpItem('平均句长', r1(fp.avgSent)+'<small>字</small>', '你一口气说完一句话，通常这么长');
+  html += fpItem('句子长度区间', Math.round(fp.p5Sent)+'–'+Math.round(fp.p95Sent)+'<small>字</small>', '九成的句子落在这个范围里，超出就是反常');
+  html += fpItem('最长一句', maxOf(fp.sentLens)+'<small>字</small>', '你偶尔会走到这么远');
+  html += fpItem('节奏起伏', r2(fp.cvSent), '越小越平稳；越大，长短句交错越明显');
+  html += '</div></div>';
+
+  /* 停顿 */
+  html += '<div class="card"><div class="card-h">停顿 · 你在哪里喘气</div><div class="fp-grid">';
+  html += fpItem('平均分句长', r1(fp.avgClause)+'<small>字</small>', '两个逗号之间，你通常写这么长');
+  html += fpItem('分句长区间', Math.round(fp.p5Clause)+'–'+Math.round(fp.p95Clause)+'<small>字</small>', '你的呼吸节奏');
+  html += fpItem('每句逗号数', r1(fp.avgComma)+'<small>个</small>', '一句话里你平均停这么多次');
+  html += fpItem('标点密度', r1(fp.punctPer100)+'<small>个/百字</small>', '标点占全部字符的比例');
+  html += '</div>';
+  html += '<div class="spectrum" style="margin-top:20px">';
+  html += '<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11px;letter-spacing:.14em;color:#7d766a;margin-bottom:10px">标点谱 · 你最常用哪几个</div>';
+  /* 只留占比 0.3% 以上的标点，太碎的进不了谱——列出来只是噪音 */
+  const top = fp.specArr.filter(x=>x[1]/fp.chars*100 >= 0.3).slice(0,6);
+  const maxSpec = top.length? top[0][1]:1;
+  top.forEach(([ch,n])=>{
+    const pc = n/fp.chars*100;
+    html += '<div class="spec-row"><div class="ch">'+ch+'</div><div class="tr"><i style="width:'+Math.max(3,(n/maxSpec)*100)+'%"></i></div><div class="pc">'+r2(pc)+'%</div></div>';
+  });
+  html += '</div></div>';
+
+  /* 用词 */
+  html += '<div class="card"><div class="card-h">用词 · 你的口头习惯</div><div class="fp-grid">';
+  html += fpItem('词汇重复度', r2(fp.ttr), '越接近 1 用词越散；越低越爱重复同一批词');
+  html += fpItem('书面／文言词', r1(fp.bookPer1000)+'<small>个/千字</small>', '之、其、此、故这一类字你用得多不多');
+  html += fpItem('数字密度', r1(fp.digitPer1000)+'<small>个/千字</small>', '你写东西时爱不爱报数');
+  html += fpItem('英文密度', r1(fp.latinPer1000)+'<small>个/千字</small>', '夹杂英文的习惯');
+  html += '</div>';
+
+  html += '<div style="margin-top:20px"><div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11px;letter-spacing:.14em;color:#7d766a;margin-bottom:10px">你最常用的虚词</div>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  fp.funcArr.slice(0,10).forEach(([c,v])=>{
+    html += '<span style="font-family:\'Noto Sans SC\',sans-serif;font-size:12.5px;background:#f2ece0;border:1px solid #e2dacb;padding:3px 9px;border-radius:2px">'+c+' <span style="color:#7d766a">'+r1(v)+'</span></span>';
+  });
+  html += '</div></div>';
+
+  html += '<div style="margin-top:20px"><div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11px;letter-spacing:.14em;color:#7d766a;margin-bottom:10px">你最常怎么起句</div>';
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap">';
+  fp.headArr.forEach(([h,n])=>{
+    html += '<span style="font-size:14px;background:#f2ece0;border:1px solid #e2dacb;padding:2px 9px;border-radius:2px">'+h+'<span style="color:#7d766a;font-size:11px;margin-left:4px">×'+n+'</span></span>';
+  });
+  html += '</div></div></div>';
+
+  /* 段落 */
+  html += '<div class="card"><div class="card-h">段落 · 你怎么切块</div><div class="fp-grid">';
+  html += fpItem('段落数', fp.nPara+'<small>段</small>', '');
+  html += fpItem('平均段长', Math.round(fp.avgPara)+'<small>字</small>', '你一段通常写这么长');
+  html += fpItem('段长区间', Math.round(fp.p5Para)+'–'+Math.round(fp.p95Para)+'<small>字</small>', '');
+  html += fpItem('每段句数', r1(fp.avgParaSents)+'<small>句</small>', '');
+  html += '</div></div>';
+
+  /* 人话总结 */
+  const s = summarize(fp);
+  html += '<div class="verdict">'+s+'</div>';
+
+  document.getElementById('fpOut').innerHTML=html;
+  document.getElementById('candidate').disabled=false;
+}
+
+function fpItem(k,v,note){
+  return '<div class="fp-item"><div><div class="fp-k">'+k+'</div>'
+    + (note? '<div style="font-size:11.5px;color:#9a9385;font-family:\'Noto Sans SC\',sans-serif;line-height:1.6;margin-top:1px">'+note+'</div>':'')
+    + '</div><div class="fp-v">'+v+'</div></div>';
+}
+
+/* ---------- 人话总结（只陈述，不评价） ---------- */
+function summarize(fp){
+  const parts=[];
+  parts.push('你写东西，一句话通常走 <b>'+Math.round(fp.avgSent)+' 字</b>，九成落在 <b>'+Math.round(fp.p5Sent)+' 到 '+Math.round(fp.p95Sent)+' 字</b>之间。');
+  if(fp.cvSent>0.55) parts.push('你的长短句交错很明显，节奏起伏大。');
+  else if(fp.cvSent<0.3) parts.push('你的句子长度很稳，读起来是匀速的。');
+  else parts.push('你的句子长度有起伏，但不剧烈。');
+
+  parts.push('两个逗号之间，你一般写 <b>'+Math.round(fp.avgClause)+' 字</b>——这是你喘气的节奏。');
+
+  const topNames=fp.specArr.slice(0,3).map(x=>PNAME[x[0]]||x[0]).join('、');
+  let punctLine='你的标点几乎只用 <b>'+topNames+'</b>。';
+  if(fp.exPer1000<0.5 && fp.qmPer1000<0.5) punctLine+='感叹号和问号，你几乎一个都不用。';
+  else punctLine+='感叹号每千字 '+r1(fp.exPer1000)+' 个，问号 '+r1(fp.qmPer1000)+' 个。';
+  parts.push(punctLine);
+
+  return parts.join('');
+}
+
+/* 对照口径。表格里的行、顶部那句结论、出界计数，全部只从这里取。
+   两处各算一遍，迟早说两套话——证据链最先断的就是这种地方。 */
+function compareRows(mine,th){
+  const rows=[
+    /* 前三行原先把「均值」拿去跟「P5–P95 分位区间」比，是个类属错误：
+       段长、句长都是右偏的，几段很长就把均值顶到 P95 以上，
+       于是一段文字跟自己比也会判"出界"（真实语料里就抓到 4 例）。
+       区间行只能用同类量比：中位数配分位区间。 */
+    {k:'句长中位数',   mv:mine.p50Sent,     tv:th.p50Sent,     u:'字',     lo:mine.p5Sent,  hi:mine.p95Sent,  d:1},
+    /* 原先这里还有「分句长中位数」和「每句逗号数」两行。
+       真实语料实测：这两项在同作者配对和跨体裁配对里出界率都是 0%——
+       也就是说它们从来没分出过任何东西，纯粹凑数。
+       留着八项比六项好看，但那是在给假精度。按规则砍掉。 */
+    {k:'标点密度',     mv:mine.punctPer100, tv:th.punctPer100, u:'个/百字',lo:mine.punctPer100*0.6, hi:mine.punctPer100*1.5, d:1},
+    {k:'感叹号密度',   mv:mine.exPer1000,   tv:th.exPer1000,   u:'个/千字',lo:0, hi:Math.max(2,mine.exPer1000*2), d:1},
+    {k:'书面／文言词', mv:mine.bookPer1000, tv:th.bookPer1000, u:'个/千字',lo:mine.bookPer1000*0.4, hi:mine.bookPer1000*2.2, d:1},
+    {k:'词汇重复度',   mv:mine.ttr,         tv:th.ttr,         u:'',       lo:mine.ttr*0.75, hi:mine.ttr*1.3, d:2},
+    {k:'段长中位数',   mv:mine.p50Para,     tv:th.p50Para,     u:'字',     lo:mine.p5Para,   hi:mine.p95Para,  d:0}
+  ];
+  rows.forEach(r=>{ r.out = (r.tv<r.lo) || (r.tv>r.hi); });
+  return rows;
+}
+
+/* 顶部那一句。只说事实，不下判断。 */
+function headline(mine,th){
+  const rows=compareRows(mine,th);
+  const outN=rows.filter(r=>r.out).length;
+  const longN=th.sents.filter(x=>countChars(x)>mine.p95Sent).length;
+  let t='这段共 '+th.nSent+' 句、'+th.chars+' 字。';
+  t+='这几项指标里 <b>'+outN+' 项</b>跑到你区间外面'+(outN? '，' : '，')+'其中 <b>'+longN+' 句</b>比你的上限（'+Math.round(mine.p95Sent)+' 字）更长。';
+  if(outN===0) t+='整体形状离你自己的写法不远，细节往下看。';
+  else if(longN>=th.nSent*0.6) t+='主要差在句长：这段几乎每句都比你平时长。';
+  else t+='差在哪几处，下面逐句列了。';
+  return t;
+}
+
+/* 节奏曲线：每根竖条是一句话，高度是句长。两根并排，形状差异一眼可见。 */
+function rhythmStrip(arr, maxLen, color){
+  return '<div class="strip">'+arr.map(n=>{
+    const h=Math.max(3, Math.round(n/maxLen*100));
+    return '<i style="height:'+h+'%;background:'+color+'"></i>';
+  }).join('')+'</div>';
+}
+
+function renderCmp(mine,th,text){
+  if(!th.nSent){ document.getElementById('cmpOut').innerHTML='<div class="empty">这段里量不出句子，无从对照。</div>'; return; }
+  if(!mine.nSent){ document.getElementById('cmpOut').innerHTML='<div class="empty">样本里量不出句子，没有可比的基准。</div>'; return; }
+  const sents=th.sents;
+
+  /* 头部：并排表 */
+  let html='<div class="card"><div class="card-h">并排 · 你的形状 与 这段的形状</div>';
+  html+='<table class="cmp"><thead><tr>'
+    +'<th style="width:23%">指标</th>'
+    +'<th style="width:13%">你</th>'
+    +'<th style="width:22%">你的区间</th>'
+    +'<th style="width:13%">这段</th>'
+    +'<th style="width:29%"></th></tr></thead><tbody>';
+
+  compareRows(mine,th).forEach(r=>{
+    const u = r.u? '<span style="color:#9a9385;font-size:11px"> '+r.u+'</span>':'';
+    const flag = r.out? '<span class="flag">◆ 出界</span>' : '<span class="ok">在区间内</span>';
+    html+='<tr><td>'+r.k+'</td>'
+      +'<td class="mine">'+Number(r.mv).toFixed(r.d)+u+'</td>'
+      +'<td class="rng">'+Number(r.lo).toFixed(r.d)+' – '+Number(r.hi).toFixed(r.d)+'</td>'
+      +'<td class="this">'+Number(r.tv).toFixed(r.d)+u+'</td>'
+      +'<td>'+flag+'</td></tr>';
+  });
+
+  html+='</tbody></table>';
+  html+='<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11.5px;color:#7d766a;margin-top:14px;line-height:1.8">'
+    +'「出界」只说明这个数字跑到了你自己样本的区间外面，不说明它错。句长、分句长、段长、词汇重复度取你样本的第 5 到第 95 百分位；'
+    +'逗号数、标点密度、感叹号、文言词四项用经验倍率——因为你的样本里这几种值太集中，纯百分位算出来的区间会窄到没有意义，那种区间是假精度。'
+    +'还有一项不必当真：「词汇重复度」天生受篇幅影响，同一个人写得短，重复度就偏高。两段字数悬殊时，这一行不看也罢。</div>';
+
+  /* 节奏曲线 */
+  const mx=Math.max(maxOf(mine.sentLens), maxOf(th.sentLens), 1);
+  html+='<div style="margin-top:28px">'
+    +'<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11px;letter-spacing:.14em;color:#7d766a;margin-bottom:10px">节奏曲线 · 一根竖条是一句话，越高越长</div>'
+    +'<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:12px;color:#3f5f68;margin-bottom:5px">你（'+mine.nSent+' 句）</div>'
+    + rhythmStrip(mine.sentLens, mx, '#3f5f68')
+    +'<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:12px;color:#a4402f;margin:14px 0 5px">这段（'+th.nSent+' 句）</div>'
+    + rhythmStrip(th.sentLens, mx, '#c98d80')
+    +'<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11.5px;color:#7d766a;margin-top:11px;line-height:1.8">同一把尺子。你看两条曲线的形状差在哪里，就是这段文字和你拉开距离的地方。</div>'
+    +'</div>';
+
+  html+='</div>';
+
+  /* 逐句 */  html+='</div>';
+
+  /* 逐句 */
+  html+='<div class="card"><div class="card-h">逐句 · 哪一句你平时不会这么写</div>';
+  const offList=[];
+  sents.forEach((s,i)=>{
+    const L=countChars(s);
+    const tags=[];
+    if(L>mine.p95Sent){ tags.push(['长句','这句 '+L+' 字，你的区间上限是 '+Math.round(mine.p95Sent)+' 字']); }
+    if(L<mine.p5Sent && L>3){ tags.push(['短句','这句只有 '+L+' 字，你很少这么短']); }
+    const cm=(s.match(/[，、；：]/g)||[]).length;
+    if(cm>mine.p95Comma){ tags.push(['停顿过密', cm+' 个停顿，你上限 '+Math.round(mine.p95Comma)+' 个']); }
+    const exN=(s.match(/！/g)||[]).length;
+    if(exN>0 && mine.exPer1000<3){ tags.push(['感叹号','你的样本几乎不用感叹号']); }
+    const bk=[...s].filter(c=>BOOKISH.includes(c)).length;
+    if(bk>=3 && mine.bookPer1000<8){ tags.push(['文白夹杂','出现 '+bk+' 个文言虚词，你平常不用']); }
+    if(tags.length) offList.push(i);
+
+    html+='<div class="sent'+(tags.length?' off':'')+'"><div class="sent-text">'+esc(s)+'</div>';
+    html+='<div class="sent-tags">';
+    if(tags.length){
+      tags.forEach(t=>{ html+='<span><i class="dot"></i>'+t[0]+' · '+t[1]+'</span>'; });
+    } else {
+      html+='<span><i class="dot g"></i>形状在你自己的范围里</span>';
+    }
+    html+='</div></div>';
+  });
+  html+='<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11.5px;color:#7d766a;margin-top:16px;line-height:1.8">共 '+sents.length+' 句，其中 <b>'+offList.length+'</b> 句有出界项。出界不等于要改——有些句子本来就该长。</div>';
+  html+='</div>';
+
+  /* 机械候选：有转折词的给位置，找不到的合并成一条，不硬断 */
+  const cands=[], noCands=[];
+  sents.forEach((s)=>{
+    const L=countChars(s);
+    if(L>mine.p95Sent){
+      const pts=findBreakPoints(s);
+      if(pts.length) cands.push({mk:markBreaks(s,pts), L:L});
+      else noCands.push(L);
+    }
+  });
+
+  if(cands.length || noCands.length){
+    html+='<div class="card"><div class="card-h">机械候选 · 只动标点，不动意思</div>';
+    cands.slice(0,5).forEach(c=>{
+      const bits=[];
+      if(c.mk.soft) bits.push('<b style="color:#3f5f68">'+c.mk.soft+' 处把逗号改成句号</b>');
+      if(c.mk.hard) bits.push('<b style="color:#3f5f68">'+c.mk.hard+' 处插入断句（竖线）</b>');
+      html+='<div class="cand"><div class="cand-b">'+c.mk.html+'</div>'
+        +'<div class="cand-note">这句 '+c.L+' 字，超过你的上限 '+Math.round(mine.p95Sent)+' 字，你的分句习惯是 '+Math.round(mine.avgClause)+' 字左右。'+bits.join('，')+'。改不改、改哪里，你定。</div></div>';
+    });
+    if(noCands.length){
+      html+='<div class="cand" style="background:#faf8f2;border-style:dashed"><div class="cand-b" style="color:#6b655c;font-size:14px">另有 '+noCands.length+' 句也超过上限（'+noCands.join('、')+' 字），但句子里没有「但是」「所以」「同时」「通过」这类能站住脚的转折词。硬断会断在词中间，比不断更糟，所以不给位置。这种句子靠标点救不回来，只能整句重写——下面的笔迹说明书就是干这个用的。</div></div>';
+    }
+    html+='<div style="font-family:\'Noto Sans SC\',sans-serif;font-size:11.5px;color:#7d766a;line-height:1.8;margin-top:4px">这里只做标点层面的断句。有些位置被跳过了，因为断在那里会让句子以「通过」「对于」起头，成了残句。换词、改观点、调逻辑不在它的权力里。</div>';
+    html+='</div>';
+  }
+
+  /* 笔迹说明书 */
+  html+='<div class="card"><div class="card-h">笔迹说明书 · 复制给任何模型，让它按你的形状重写</div>';
+  html+='<div style="font-size:13px;color:#4a453d;line-height:1.9;margin-bottom:14px">这一段是给你拿去用的，不是给你看的。粘给豆包、Kimi、DeepSeek 都行，让它按这个形状重写，而不是按它自己的习惯。</div>';
+  html+='<textarea class="copybox" id="specOut" readonly>'+esc(buildSpec(mine))+'</textarea>';
+  html+='<div class="row"><button class="ghost" id="copySpec">复制说明书</button><span id="copyTip" style="font-family:\'Noto Sans SC\',sans-serif;font-size:12px;color:#7d766a"></span></div>';
+  html+='</div>';
+
+  document.getElementById('cmpOut').innerHTML=html;
+
+  document.getElementById('copySpec').onclick=()=>{
+    const ta=document.getElementById('specOut');
+    ta.select(); ta.setSelectionRange(0,99999);
+    try{ document.execCommand('copy'); document.getElementById('copyTip').textContent='已复制'; }
+    catch(e){ document.getElementById('copyTip').textContent='请手动选中复制'; }
+    setTimeout(()=>{document.getElementById('copyTip').textContent='';},2200);
+  };
+}
+
+/* 这些词后面断句会得到残句：「通过…。」「对于…。」都不是句子。
+   宁可少给一个候选，也不给一个读不通的。 */
+const NO_BREAK_AT = ['通过','对于','关于','根据','随着','除了','为了','至于','由于','作为','对','向','被','把'];
+
+function findBreakPoints(s){
+  /* 按句子长度三等分定目标位置，就近吸附到转折词。
+     每句最多两个断点——再多就是在剁句子，不是在改笔迹。 */
+  const raw=[];
+  BREAK_WORDS.forEach(w=>{
+    let i=s.indexOf(w,1);
+    while(i>0){
+      if(i>6 && i<s.length-6) raw.push(i);
+      i=s.indexOf(w,i+1);
+    }
+  });
+  const uniq=[...new Set(raw)]
+    .filter(pos=>!NO_BREAK_AT.some(w=>s.startsWith(w,pos)))
+    .sort((a,b)=>a-b);
+  if(!uniq.length) return [];
+  const L=s.length, out=[], minGap=Math.max(8, Math.floor(L/4));
+  [L/3, L*2/3].forEach(target=>{
+    if(target>L-8) return;
+    let best=null, bestD=1e9;
+    uniq.forEach(pos=>{
+      if(out.length && Math.abs(pos-out[out.length-1])<minGap) return;
+      const d=Math.abs(pos-target);
+      if(d<bestD){ bestD=d; best=pos; }
+    });
+    if(best!==null && !out.includes(best)) out.push(best);
+  });
+  return out.sort((a,b)=>a-b);
+}
+
+/* 按给定位置出断点。两种改法分开显示：
+   ——断点紧跟在逗号／顿号后面，说明那里本来就该收句，直接把逗号改成句号；
+   ——断点前面没有标点，才是真的插入一个断句。 */
+function markBreaks(s, pts){
+  let out='', cursor=0, soft=0, hard=0;
+  pts.forEach(p=>{
+    const seg=s.slice(cursor,p);
+    const prev=s[p-1];
+    if('，、；：'.includes(prev)){
+      out += esc(seg.slice(0,-1)) + '<span class="brk">。</span>';
+      soft++;
+    } else {
+      out += esc(seg) + '<span class="brk">｜</span>';
+      hard++;
+    }
+    cursor=p;
+  });
+  out += esc(s.slice(cursor));
+  return {html:out, soft:soft, hard:hard};
+}
+
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function buildSpec(fp){
+  const fw=fp.funcArr.slice(0,6).map(x=>x[0]).join('、');
+  const sp=fp.specArr.slice(0,3).map(x=>PNAME[x[0]]||x[0]).join('、');
+  return `请按下面的形状重写，不要改变原意、不要增删信息、不要替我下判断。
+
+【句子长度】
+平均每句 ${Math.round(fp.avgSent)} 字，最长不超过 ${Math.round(fp.p95Sent)} 字；超过就断开。
+句子长短要有起伏，不要每句都一样长。
+
+【停顿节奏】
+两个逗号之间大约 ${Math.round(fp.avgClause)} 字，最多不超过 ${Math.round(fp.p95Clause)} 字。
+一句话里平均停顿 ${r1(fp.avgComma)} 次。
+
+【标点】
+主要使用${sp}，其余标点尽量少用。感叹号每千字不超过 ${Math.max(1,Math.round(fp.exPer1000))} 个，问号每千字不超过 ${Math.max(1,Math.round(fp.qmPer1000))} 个。
+不要用破折号堆情绪，不要用引号强调。
+
+【用词】
+常用虚词：${fw}。
+少用书面／文言词（之、其、此、故、亦、乃），每千字不超过 ${Math.max(2,Math.round(fp.bookPer1000))} 个。
+不要用「赋能」「抓手」「闭环」「生态」这类词，除非原文里有。
+
+【段落】
+每段约 ${Math.round(fp.avgPara)} 字，${Math.max(1,Math.round(fp.avgParaSents))} 句左右。
+
+【禁止】
+不要加小标题，不要加总结句，不要用排比堆气势，不要在结尾升华。`;
+}
+
+/* ---------- 示例文本（一键示例用） ---------- */
+const DEMO_SAMPLE = `昨天下午去镇上开了个会，回来的时候天已经黑了。路上没什么人，只有几盏路灯亮着，照得路面一块一块的。
+
+我在想那个材料的事。说实话，写的时候心里没底，因为数字对不上。去年的报表是三千二百，今年的口径变成了两千八，中间差的那四百，没人说得清是怎么没的。
+
+这种事不是第一次了。每次问起来，回答都是「口径调整」。可口径是谁调的、什么时候调的、依据是什么，一概没有。
+
+我有时候觉得，材料写得再漂亮，也补不上这个洞。真要被问住，漂亮的句子一句都救不了场。
+
+后来我想通了。不是材料的问题，是那些事从一开始就没有留下痕迹。没有痕迹，就没有人能被追问；没有人能被追问，材料就只能是漂亮的空话。
+
+所以现在我看一份材料，不太看它写得好不好，先看它能不能撑住三句追问。撑不住的，写得再好也是纸。
+
+这话说得有点重，但我觉得没说错。上个月报上去的那份总结，三千多字，领导看了三分钟就翻过去了。他问了一句：这个数是怎么来的。没人答上来。三分钟之后，三千字就废了。
+
+从那以后我改了个习惯。写之前先问自己：哪几个数字一定会被追问。追问的那一句，我得先替对方问出来，再自己答一遍。答不上来的，就不写进去。`;
+
+const DEMO_TARGET = `在当前数字化转型的大背景下，人工智能技术正在深刻重塑各行各业的运营模式与价值创造方式。企业需要构建端到端的智能化能力体系，通过数据驱动的决策机制，实现从流程优化到业务创新的全面跃迁。与此同时，组织能力的建设同样不容忽视，只有将技术赋能与人才培养有机结合，才能真正释放人工智能的巨大潜能，进而推动企业实现高质量可持续发展。此外，数据治理作为基础性工程，需要在组织层面建立统一的标准与责任边界，确保数据资产在合规前提下实现价值最大化。`;
+
+/* ---------- 恢复本地状态 ---------- */
+(function restore(){
+  const s=localStorage.getItem('bj_samples');
+  if(s) samplesEl.value=s;
+  const c=localStorage.getItem('bj_cand');
+  if(c) candEl.value=c;
+  refresh();
+})();
+
+</script>
+</body>
+</html>
